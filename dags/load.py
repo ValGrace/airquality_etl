@@ -17,7 +17,7 @@ OBJECT_STORAGE_PATH_AIRQUALITY = os.getenv(
 @asset(
     schedule=[transform_airquality]
 )
-def format_airdata(context: dict) -> None:
+def store_airdata(context: dict) -> None:
     """
     Formats the air quality csv data
     """
@@ -52,5 +52,6 @@ def format_airdata(context: dict) -> None:
   
     # os.makedirs(date_storage_path, exist_ok=True)
     
-    _df.to_csv(f"{date}_airquality.csv", index=False)
+    return _df.to_csv(f"{date}_airquality.csv", index=False)
 
+store_airdata()
